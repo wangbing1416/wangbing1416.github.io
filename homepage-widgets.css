@@ -34,7 +34,8 @@
     background: repeating-radial-gradient(ellipse at 83% 70%, transparent 0 6px, #e5c88b30 6px 7px, transparent 7px 10px);
     transform: rotate(-24deg);
 }
-.album-edition { color: #f2d495; font: 600 .68rem/1.2 ui-monospace, Consolas, monospace; letter-spacing: .1em; }
+.album-sources { display: flex; flex-wrap: wrap; gap: .65rem; }
+.album-edition { color: #c0cfc4; font: 400 .64rem/1.4 Arial, sans-serif; letter-spacing: .025em; }
 .album-edition:hover { text-decoration: underline; }
 .album-cover h2 { margin: .25rem 0 .45rem; color: inherit; font: 600 2rem/1.08 Georgia, serif; letter-spacing: -.045em; }
 #album-progress { font-size: .76rem; color: #e0eadc; }
@@ -64,6 +65,7 @@
 }
 .venue-stamp::before { content: ""; position: absolute; inset: 3px; border: 1px dotted var(--edge); border-radius: 2px; pointer-events: none; }
 .venue-stamp strong { font: 600 .96rem/1.08 Georgia, serif; }
+.stamp-ranks { margin-top: .2rem; font: 400 .54rem/1.35 Arial, sans-serif; opacity: .84; }
 .stamp-mark { font: .85rem/.85 Georgia, serif; color: var(--ink); }
 .stamp-count, .venue-stamp small { font: 500 .65rem/1.22 ui-monospace, Consolas, monospace; }
 .venue-stamp.multiple {
@@ -78,8 +80,6 @@
 .venue-stamp small { font-size: .6rem; }
 button.venue-stamp:hover { outline: 1px solid var(--type); }
 .venue-album :focus-visible, #album-papers :focus-visible { outline: 2px solid #ac7737; outline-offset: 2px; }
-#album-history { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .55rem; color: var(--muted); font-size: .71rem; }
-#album-history button { float: right; text-decoration: underline; text-underline-offset: 2px; }
 #album-papers {
     position: fixed; inset: 0; margin: auto; width: min(90vw, 30rem); max-height: 78vh; padding: 1.25rem;
     box-shadow: 0 15px 55px #061c2360;

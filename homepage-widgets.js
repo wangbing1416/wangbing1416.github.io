@@ -13,7 +13,9 @@ function textElement(tag, value, className) {
 
 // Match the published venue, including older abbreviations in existing records.
 const aliases = {
-    'ACM MM': ['MM'], KDD: ['SIGKDD'], NeurIPS: ['NIPS']
+    'ACM MM': ['MM'], KDD: ['SIGKDD'], NeurIPS: ['NIPS'], AI: ['AIJ'],
+    'T-RO': ['TRO', 'TR'], TASLP: ['IEEE/ACM Transactions on Audio, Speech, and Language Processing'],
+    WWW: ['The ACM Web Conference', 'International World Wide Web Conference']
 };
 function venuePapers(abbr, name, source) {
     const accepted = [abbr, name, ...(aliases[abbr] || [])].map(s => s.toLowerCase());
@@ -35,9 +37,9 @@ const shelves = venueFields.map(field => {
     const shelf = {name: field.name};
     for (const kind of kinds) {
         const source = kind === 'conferences' ? _conf : _jour;
-        shelf[kind] = field[kind].map(([abbr, name]) => {
+        shelf[kind] = field[kind].map(([abbr, name, ranks]) => {
             const papers = venuePapers(abbr, name, source);
-            return {abbr, name, papers, count: papers.filter(p => !isFindings(p)).length};
+            return {abbr, name, ranks, papers, count: papers.filter(p => !isFindings(p)).length};
         });
     }
     return shelf;
@@ -45,13 +47,16 @@ const shelves = venueFields.map(field => {
 
 function openPapers(entry) {
     document.getElementById('album-paper-heading').textContent = entry.abbr;
-    document.getElementById('album-paper-venue').textContent = entry.name;
+    document.getElementById('album-paper-venue').textContent = entry.name + ' · ' + entry.ranks.map(rank => rank + '-A').join(' / ');
     const list = document.getElementById('album-paper-list');
     list.replaceChildren();
     for (const paper of entry.papers) {
         const item = document.createElement('li');
         const year = paper.venue.match(/,\s*((?:19|20)\d{2})\b/)?.[1] || '';
-        item.append(textElement('span', isFindings(paper) ? year + ' · Findings' : year));
+        const labels = [year];
+        if (isFindings(paper)) labels.push('Findings');
+        if (paper.tags?.includes('CCF-A') && !entry.ranks.includes('CCF')) labels.push('CCF-A at publication');
+        item.append(textElement('span', labels.join(' · ')));
         const link = textElement('a', paper.title);
         link.href = 'publications.html#' + paperAnchor(paper.title);
         item.append(link);
@@ -66,7 +71,7 @@ function venueStamp(entry) {
     const slot = document.createElement('li');
     const tile = document.createElement(entry.papers.length ? 'button' : 'div');
     tile.className = 'venue-stamp ' + state;
-    tile.title = entry.name;
+    tile.title = entry.name + ' · ' + entry.ranks.map(rank => rank + '-A').join(' / ');
     if (entry.papers.length) {
         tile.type = 'button';
         tile.addEventListener('click', () => openPapers(entry));
@@ -76,16 +81,10 @@ function venueStamp(entry) {
     tile.append(mark, textElement('strong', entry.abbr));
     tile.append(textElement('span', entry.count + (entry.count === 1 ? ' paper' : ' papers'), 'stamp-count'));
     if (findings) tile.append(textElement('small', '+' + findings + ' Findings'));
+    tile.append(textElement('span', entry.ranks.join(' · '), 'stamp-ranks'));
     slot.append(tile);
     return slot;
 }
-
-const historicIJCAI = {
-    abbr: 'IJCAI',
-    name: 'International Joint Conference on Artificial Intelligence · earlier CCF A editions',
-    papers: venuePapers('IJCAI', 'International Joint Conference on Artificial Intelligence', _conf)
-        .filter(p => p.tags.includes('CCF-A') && !isFindings(p))
-};
 
 function renderAlbum() {
     const field = shelves.find(s => s.name === fieldPicker.value);
@@ -94,14 +93,7 @@ function renderAlbum() {
     const collected = entries.filter(v => v.count).length;
     document.getElementById('album-page-count').textContent = collected + ' of ' + entries.length + ' collected';
     grid.replaceChildren(...entries.map(venueStamp));
-    const history = document.getElementById('album-history');
-    history.hidden = !(historicIJCAI.papers.length && albumKind === 'conferences' && (!field || field.name === 'Artificial intelligence'));
-    if (!history.hidden && !history.childElementCount) {
-        const button = textElement('button', 'IJCAI · ' + historicIJCAI.papers.length + ' papers ↗');
-        button.type = 'button';
-        button.addEventListener('click', () => openPapers(historicIJCAI));
-        history.append(textElement('span', 'Earlier editions'), button);
-    }
+
 }
 
 const allVenues = shelves.flatMap(s => kinds.flatMap(kind => s[kind]));
