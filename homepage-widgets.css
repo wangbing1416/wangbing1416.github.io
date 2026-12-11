@@ -1,0 +1,123 @@
+.deck-heading { margin-bottom: .85rem; }
+#conference-deck { scroll-margin-top: 5.5rem; }
+.venue-album, #album-papers {
+    --leaf: #fbf8ef;
+    --line: #d9d2bd;
+    --type: #253d37;
+    --muted: #645e50;
+    color: var(--type);
+    background: var(--leaf);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+.venue-album { overflow: hidden; box-shadow: 0 3px 8px #152c2012; }
+.dark .venue-album, .dark #album-papers {
+    --leaf: #242a27;
+    --line: #4d554c;
+    --type: #eee9d7;
+    --muted: #c0c0b3;
+}
+.album-cover {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #17463f;
+    color: #fff7df;
+    padding: 1.1rem 1.2rem .9rem;
+    border-left: 6px solid #103a34;
+}
+.album-cover::after {
+    content: "";
+    position: absolute;
+    inset: -32% -20% -36% 46%;
+    z-index: -1;
+    background: repeating-radial-gradient(ellipse at 83% 70%, transparent 0 6px, #e5c88b30 6px 7px, transparent 7px 10px);
+    transform: rotate(-24deg);
+}
+.album-edition { color: #f2d495; font: 600 .68rem/1.2 ui-monospace, Consolas, monospace; letter-spacing: .1em; }
+.album-edition:hover { text-decoration: underline; }
+.album-cover h2 { margin: .25rem 0 .45rem; color: inherit; font: 600 2rem/1.08 Georgia, serif; letter-spacing: -.045em; }
+#album-progress { font-size: .76rem; color: #e0eadc; }
+.album-rule { height: 3px; margin-top: .7rem; background: #ffffff29; border-radius: 2px; }
+.album-rule i { display: block; height: 100%; background: #f0ca83; border-radius: inherit; }
+.album-page { padding: .85rem; }
+.album-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; }
+.album-switch button { flex: 1; border-radius: 5px; color: var(--muted); padding: .36rem .25rem; font-size: .78rem; font-weight: 600; }
+.album-switch button[aria-pressed=true] { background: var(--type); color: var(--leaf); }
+#album-field {
+    width: 100%; margin: .75rem 0 .15rem; padding: .28rem .22rem;
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+    background: var(--leaf); color: var(--type); font: 600 1.1rem/1.4 Georgia, serif;
+}
+#album-page-count { margin: .25rem 0 .65rem; color: var(--muted); font-size: .73rem; }
+#album-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 4.85rem), 1fr));
+    list-style: none; padding: 0; margin: 0; gap: .5rem;
+}
+#album-grid > li { min-width: 0; display: flex; }
+.venue-stamp {
+    --ink: #f8f2d9; --stock: #326658; --edge: #cbd9b999;
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .12rem; width: 100%; min-height: 5.2rem; padding: .55rem .2rem;
+    border: 1px solid var(--edge); border-radius: 3px; background: var(--stock); color: var(--ink);
+    text-align: center; overflow-wrap: anywhere;
+}
+.venue-stamp::before { content: ""; position: absolute; inset: 3px; border: 1px dotted var(--edge); border-radius: 2px; pointer-events: none; }
+.venue-stamp strong { font: 600 .96rem/1.08 Georgia, serif; }
+.stamp-mark { font: .85rem/.85 Georgia, serif; color: var(--ink); }
+.stamp-count, .venue-stamp small { font: 500 .65rem/1.22 ui-monospace, Consolas, monospace; }
+.venue-stamp.multiple {
+    --ink: #fff0bc; --edge: #e6cc8a9c; --stock: #16463e;
+    background-image: repeating-linear-gradient(125deg, transparent 0 5px, #f6e3af0b 5px 6px);
+    box-shadow: inset 0 -3px #d4ba7a;
+}
+.venue-stamp.empty { --ink: var(--muted); --stock: transparent; --edge: var(--line); border-style: dashed; }
+.venue-stamp.empty::before { border: 0; }
+.venue-stamp.findings { --ink: #724d19; --stock: #f4e6c7; --edge: #b7a076; }
+.dark .venue-stamp.findings { --ink: #efd69f; --stock: #443a25; --edge: #837653; }
+.venue-stamp small { font-size: .6rem; }
+button.venue-stamp:hover { outline: 1px solid var(--type); }
+.venue-album :focus-visible, #album-papers :focus-visible { outline: 2px solid #ac7737; outline-offset: 2px; }
+#album-history { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .55rem; color: var(--muted); font-size: .71rem; }
+#album-history button { float: right; text-decoration: underline; text-underline-offset: 2px; }
+#album-papers {
+    position: fixed; inset: 0; margin: auto; width: min(90vw, 30rem); max-height: 78vh; padding: 1.25rem;
+    box-shadow: 0 15px 55px #061c2360;
+}
+#album-papers::backdrop { background: #071b21a6; }
+.album-dialog-head { display: flex; justify-content: space-between; align-items: center; }
+.album-dialog-head h3 { font: 600 1.65rem/1.2 Georgia, serif; }
+.album-dialog-head button { font-size: 1.4rem; width: 2rem; height: 2rem; }
+#album-paper-venue { font-size: .8rem; color: var(--muted); margin: .25rem 0 .8rem; }
+#album-paper-list { list-style: none; margin: 0; padding: 0; }
+#album-paper-list li { display: grid; gap: .2rem; padding: .65rem 0; border-top: 1px solid var(--line); }
+#album-paper-list li > span { font: .7rem/1.4 ui-monospace, Consolas, monospace; color: var(--muted); }
+#album-paper-list a { font: 600 1rem/1.4 Georgia, serif; }
+.visitor-panel {
+    overflow: hidden;
+    border: 1px solid var(--neutral-200);
+    border-radius: 12px;
+    background: #fff;
+}
+.dark .visitor-panel { background: #191919; border-color: #414141; }
+.visitor-map {
+    display: grid; place-items: center; overflow: hidden;
+    min-height: 116px;
+    position: relative;
+    background: #122635 url("https://widgets.amung.us/mapbacks/night.jpg") center / 100% 100% no-repeat;
+    aspect-ratio: 2;
+}
+#visitor-map-status {
+    position: absolute; bottom: .4rem; left: .4rem; right: .4rem;
+    margin: 0; padding: .2rem .5rem;
+    border-radius: 4px; background: #10212be6; color: #faf8f0;
+    text-align: center; font-size: .69rem;
+}
+.visitor-map > span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--map-scale, 1)); margin: 0 !important; }
+.visitor-map [data-balloon]::before, .visitor-map [data-balloon]::after { display: none !important; }
+.visitor-total { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .65rem 1rem; font-size: .82rem; }
+.visitor-total strong { font: 600 1.25rem/1 Georgia, serif; }
+@media (prefers-reduced-motion: reduce) {
+    .visitor-map img { animation: none !important; }
+}
+
