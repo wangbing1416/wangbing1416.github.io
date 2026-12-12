@@ -4,7 +4,7 @@ import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -52,18 +52,32 @@ def read_author_api(key):
     raise RuntimeError("No valid Google Scholar author total from SerpApi")
 
 
+def is_transient(error):
+    if isinstance(error, HTTPError):
+        return error.code in (403, 408, 429) or 500 <= error.code < 600
+    return isinstance(error, OSError)
+
+
 def main():
     try:
         count = read_public_profile()
     except (URLError, OSError, ValueError) as exc:
         key = os.getenv("SERPAPI_KEY")
-        if not key:
-            raise SystemExit(f"Scholar fetch failed ({exc}). Prior snapshot retained.") from None
-        count = read_author_api(key)
+        print(f"Scholar fetch failed ({exc}).")
+        count = None
+        if key:
+            try:
+                count = read_author_api(key)
+            except RuntimeError as api_error:
+                print(api_error)
+        if count is None:
+            print("Prior snapshot retained.")
+            # Exit 75 requests a delayed retry on a temporary fetch failure.
+            raise SystemExit(75 if is_transient(exc) else 1)
     today = datetime.now(timezone.utc).date().isoformat()
     payload = {"profile": PROFILE, "citations": count, "as_of": today}
     temp = SNAPSHOT.with_suffix(".tmp")
-    temp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    temp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
     temp.replace(SNAPSHOT)
     print(f"Google Scholar: {count} citations on {today}")
 
