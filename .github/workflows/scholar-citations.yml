@@ -60,7 +60,7 @@ jobs:
   retry:
     needs: refresh
     if: needs.refresh.outputs.retry == 'true'
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     timeout-minutes: 5
     env:
       RETRY_DELAY: '30'
