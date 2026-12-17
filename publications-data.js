@@ -26,7 +26,7 @@
 const _conf = [
     {
         cardVenue: "ICLR",
-        title: "Estimating and Orthogonalizing Unknown Pre-training Gradients for Continual Fine-tuning of Large Language Models",
+        title: "When and Where Should Teachers Stop Teaching? Local Discriminability Collapse in Strong-to-Weak On-Policy Distillation",
         authors: "Kaiyuan Liu, Ziyuan Zhuang, Yang Bai, <span class=\"font-medium text-accent\">Bing Wang</span>, Rongxiang Weng*",
         venue: "International Conference on Learning Representations (ICLR), 2027",
         tags: ["CCF-A"],
