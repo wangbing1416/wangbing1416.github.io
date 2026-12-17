@@ -25,6 +25,15 @@
 
 const _conf = [
     {
+        cardVenue: "ICLR",
+        title: "Estimating and Orthogonalizing Unknown Pre-training Gradients for Continual Fine-tuning of Large Language Models",
+        authors: "Kaiyuan Liu, Ziyuan Zhuang, Yang Bai, <span class=\"font-medium text-accent\">Bing Wang</span>, Rongxiang Weng*",
+        venue: "International Conference on Learning Representations (ICLR), 2027",
+        tags: ["CCF-A"],
+        selected: false,
+        links: [["ArXiv", "https://arxiv.org/abs/2605.13643"]]
+    },
+    {
         cardVenue: "NeurIPS",
         title: "Estimating and Orthogonalizing Unknown Pre-training Gradients for Continual Fine-tuning of Large Language Models",
         authors: "<span class=\"font-medium text-accent\">Bing Wang</span>, Changchun Li, Xin-Qiang Cai, Lin Yuanbo Wu, Ximing Li*, Gang Niu, Masashi Sugiyama",
@@ -377,14 +386,14 @@ const _prep = [
         selected: false,
         links: [["Paper", "https://arxiv.org/abs/2605.19433"], ["Code", "https://github.com/wangbing1416/MOTAB"]]
     },
-    {
-        title: "Prefix Teach, Suffix Fade: Local Teachability Collapse in Strong-to-Weak On-policy Distillation",
-        authors: "Kaiyuan Liu, Ziyuan Zhuang, Yang Bai, <span class=\"font-medium text-accent\">Bing Wang</span>, Rongxiang Weng*, Jieping Ye",
-        venue: "arXiv:2605.13643, 2026",
-        tags: [],
-        selected: false,
-        links: [["Paper", "https://arxiv.org/abs/2605.13643"]]
-    },
+    // {
+    //     title: "Prefix Teach, Suffix Fade: Local Teachability Collapse in Strong-to-Weak On-policy Distillation",
+    //     authors: "Kaiyuan Liu, Ziyuan Zhuang, Yang Bai, <span class=\"font-medium text-accent\">Bing Wang</span>, Rongxiang Weng*, Jieping Ye",
+    //     venue: "arXiv:2605.13643, 2026",
+    //     tags: [],
+    //     selected: false,
+    //     links: [["Paper", "https://arxiv.org/abs/2605.13643"]]
+    // },
     {
         title: "Distribution-Aligned Sequence Distillation for Superior Long-CoT Reasoning",
         authors: "Shaotian Yan, Kaiyuan Liu, Chen Shen*, <span class=\"font-medium text-accent\">Bing Wang</span>, Sinan Fan, Jun Zhang, Yue Wu, Zheng Wang, Jieping Ye",
